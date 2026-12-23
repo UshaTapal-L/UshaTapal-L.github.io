@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Medicine Match · Usha Tapal</title>
+  <meta name="claude:search" content="A concept case study with a working prototype for checking a patient's medicines when they leave hospital, also called medication reconciliation. The reader compares hospital, pharmacy and patient records, settles each conflict and gets a final list. It also covers the data standards, design decisions, privacy and test plan. Laid out as a long portfolio page in soft green and rose.">
+  <meta name="description" content="A concept case study: a tool that helps pharmacists settle conflicting medicine lists, designed by Usha Tapal.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/case.css">
+  <link rel="stylesheet" href="../assets/css/v18.css">
+  <link rel="stylesheet" href="../assets/css/refill.css">
+  <link rel="stylesheet" href="../assets/css/medmatch.css">
+</head>
+<body>
+  <header class="cs-top">
+    <a class="cs-brand" href="../v19.html" data-home>Usha Tapal</a>
+    <nav class="cs-nav"><a class="cs-pill" href="#try">Try it</a><a class="cs-pill" href="../v19.html" data-home>← Home</a></nav>
+  </header>
+
+  <main id="main" class="cs">
+    <section class="cs-hero">
+      <div class="cs-hero-txt">
+        <p class="cs-k"><span class="rf-tag">Concept</span> Health data · AI with human review · 2026</p>
+        <h1>Prescribed, filled, <em>taken.</em></h1>
+        <p class="cs-l">Three records of the same medicine, and they often disagree. Medicine Match shows a pharmacist where, and never settles it for them.</p>
+        <dl class="cs-facts"><div><dt>Role</dt><dd>Product, UX and data design</dd></div><div><dt>Type</dt><dd>Self-initiated concept</dd></div><div><dt>For</dt><dd>Pharmacists and nurses at discharge</dd></div><div><dt>Status</dt><dd>Working prototype, testing planned</dd></div></dl>
+      </div>
+      <figure class="cs-art mm-art">
+        <div class="mm-hero">
+          <div><small>Hospital prescribed</small><b>Metoprolol succinate ER 100 mg</b></div>
+          <div><small>Pharmacy filled</small><b>Metoprolol tartrate 50 mg</b></div>
+          <div><small>Patient says</small><b>“The heart one, twice a day.”</b></div>
+          <p>Same name, different form. Needs a person.</p>
+        </div>
+      </figure>
+    </section>
+
+    <p class="rf-note">This is a <b>concept</b>. The patient and all the records are made up. A pharmacist hasn’t reviewed the clinical examples yet. Please don’t use this page for medical decisions.</p>
+
+    <section class="cs-b">
+      <div class="cs-head rv"><p class="cs-n">01 · The problem</p><h2>Going home with <em>three different lists.</em></h2><p class="cs-sub">When someone leaves hospital, a pharmacist or nurse has to turn several records into one safe list. This is called medication reconciliation.</p></div>
+      <div class="cs-cards" style="--c:3">
+        <article class="cs-card rv"><i>Hospital</i><b>What was prescribed</b><p>Shows what the doctor intended. It doesn’t show whether the patient ever got it.</p></article>
+        <article class="cs-card rv"><i>Pharmacy</i><b>What was filled</b><p>Shows what was handed over, and when. It doesn’t show whether it was taken.</p></article>
+        <article class="cs-card rv cs-card--rose"><i>Patient</i><b>What is taken</b><p>Closest to real life, but often vague: “the heart one”, “two a day”.</p></article>
+      </div>
+      <p class="finding rv">Design goal: <b>make every disagreement easy to see, and leave every decision with a person.</b></p>
+    </section>
+
+    <section class="cs-b" id="try">
+      <div class="cs-head"><p class="cs-n">02 · Try it</p><h2>You’re the pharmacist. <em>Settle the list.</em></h2><p class="cs-sub">Five medicines, five different data problems. Start with metoprolol.</p></div>
+      <div class="mm" id="mm"><noscript><p style="padding:24px">The prototype needs JavaScript. The rest of the case study works without it.</p></noscript></div>
+      <p class="mm-foot">What’s real here: the comparison checks run in your browser on made-up records. What’s simulated: the step that turns messy text into “Read as” is pre-written, and so are the replies. No AI model is called.</p>
+    </section>
+
+    <section class="cs-b">
+      <div class="cs-head rv"><p class="cs-n">03 · The one rule</p><h2>If drug, dose or form differs, <em>never merge.</em></h2></div>
+      <div class="mm-vs rv">
+        <div><h3>Matching by name</h3><p class="ln">Metoprolol</p><p>Two records become one tidy line. The change of form disappears, and nobody is told to stop the old tablets.</p></div>
+        <div><h3>Medicine Match</h3><p class="ln">Metoprolol succinate ER 100 mg, once a day</p><p class="ln">Metoprolol tartrate 50 mg, twice a day</p><p>Both stay visible with the difference named. The pharmacist chooses, and the old one moves to “Don’t take”.</p></div>
+      </div>
+      <div class="cs-cards" style="--c:3;margin-top:16px">
+        <article class="cs-card rv"><i>AI</i><b>Reads the messy text</b><p>Turns “METOPROLOL TART 50MG” into drug, form and dose. The original always stays on screen.</p></article>
+        <article class="cs-card rv"><i>Fixed rules</i><b>Compare the records</b><p>The same input always gives the same flag, so the checks can be tested and explained.</p></article>
+        <article class="cs-card rv cs-card--ink"><i>Pharmacist</i><b>Decides</b><p>No option is pre-selected. The final list opens only when every medicine is settled.</p></article>
+      </div>
+    </section>
+
+    <section class="cs-b">
+      <div class="cs-head rv"><p class="cs-n">04 · The data</p><h2>What each record says, <em>and what it can’t.</em></h2><p class="cs-sub">Health systems share data using common standards. Knowing the format is the easy part. Knowing its limits shaped the screens.</p></div>
+      <div class="mm-tw"><table class="mm-t">
+        <thead><tr><th scope="col">Data</th><th scope="col">Standard</th><th scope="col">What it tells you</th><th scope="col">What it can’t tell you</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Prescription</th><td data-l="Standard">FHIR <code>MedicationRequest</code></td><td data-l="Tells you">What a doctor asked for</td><td data-l="Can’t tell you">Whether it was collected</td></tr>
+          <tr><th scope="row">Pharmacy fill</th><td data-l="Standard">FHIR <code>MedicationDispense</code></td><td data-l="Tells you">What was handed over, how much, and when</td><td data-l="Can’t tell you">Whether it was taken, or bought somewhere else</td></tr>
+          <tr><th scope="row">Patient’s account</th><td data-l="Standard">FHIR <code>MedicationStatement</code></td><td data-l="Tells you">What someone says they take, including things bought without a prescription</td><td data-l="Can’t tell you">The exact strength or form</td></tr>
+          <tr><th scope="row">Medicine names</th><td data-l="Standard">RxNorm</td><td data-l="Tells you">That Cozaar and losartan share an ingredient</td><td data-l="Can’t tell you">That two forms are safe to swap. Both metoprolols share an ingredient too</td></tr>
+          <tr><th scope="row">Lab results</th><td data-l="Standard">LOINC for the test, UCUM for the unit</td><td data-l="Tells you">That <code>2160-0</code> and <code>14682-9</code> are both creatinine in blood, reported in different units</td><td data-l="Can’t tell you">Why the result changed</td></tr>
+          <tr><th scope="row">Conditions</th><td data-l="Standard">ICD-10</td><td data-l="Tells you">What was diagnosed, such as <code>I50.9</code> for heart failure</td><td data-l="Can’t tell you">How serious it is today</td></tr>
+        </tbody></table></div>
+      <div class="mm-vs rv" style="margin-top:32px">
+        <div><h3>Read without units</h3><p class="ln">106 → 1.6</p><p>It looks as if the kidney result fell sharply.</p></div>
+        <div><h3>Converted to one unit</h3><p class="ln">1.2 → 1.6 mg/dL</p><p>It rose by about a third. That matters when deciding on a metformin dose, so the result sits beside the decision.</p></div>
+      </div>
+    </section>
+
+    <section class="cs-b">
+      <div class="cs-head rv"><p class="cs-n">05 · Decisions</p><h2>What I chose, <em>and what I left out.</em></h2></div>
+      <ol class="cs-dec">
+        <li class="rv"><b>Name the difference, not a score</b><p>“Different form” tells a pharmacist what to check. “82% match” doesn’t.<small>Left out: a confidence percentage</small></p></li>
+        <li class="rv"><b>Keep the original words</b><p>If the AI misreads a record, the pharmacist can see it straight away.<small>Trade-off: more text on each card</small></p></li>
+        <li class="rv"><b>Say “supply gap”, not “stopped”</b><p>An old fill date is a reason to ask, not an answer.<small>Left out: removing old medicines automatically</small></p></li>
+        <li class="rv"><b>Asking is a real option</b><p>“Ask the patient” sits beside the other choices, and the medicine stays open until someone decides.<small>Trade-off: the list takes longer to finish</small></p></li>
+        <li class="rv"><b>No “accept all” button</b><p>Even the easy match needs one tap.<small>Trade-off: slower for long lists, so I want to test this first</small></p></li>
+      </ol>
+    </section>
+
+    <section class="cs-b">
+      <div class="cs-head rv"><p class="cs-n">06 · Privacy and safety</p><h2>Built in <em>from the start.</em></h2></div>
+      <div class="cs-cards" style="--c:3">
+        <article class="cs-card rv cs-card--matcha"><i>Access</i><b>Only the care team</b><p>Staff see the record only while they’re caring for that patient.</p></article>
+        <article class="cs-card rv"><i>Minimum data</i><b>Only what helps decide</b><p>The kidney result appears for metformin. The full lab history doesn’t.</p></article>
+        <article class="cs-card rv"><i>History</i><b>Every decision is recorded</b><p>Questions, choices and undos all stay in the log.</p></article>
+        <article class="cs-card rv"><i>Missing data</i><b>Gaps are shown</b><p>“Strength not given” appears on the card. The AI never fills it in.</p></article>
+        <article class="cs-card rv"><i>Not only colour</i><b>Every flag has words</b><p>Status never depends on seeing red or green.</p></article>
+        <article class="cs-card rv cs-card--ink"><i>Limits</i><b>No treatment advice</b><p>It points out what to check. It never says what to prescribe.</p></article>
+      </div>
+    </section>
+
+    <section class="cs-b">
+      <div class="cs-head rv"><p class="cs-n">07 · Testing</p><h2>Planned, <em>not done yet.</em></h2><p class="cs-sub">First, a pharmacist checks the clinical examples. Then 3 to 5 pharmacists or nurses try the prototype.</p></div>
+      <div class="rf-test rv">
+        <div><small>What they’ll do</small><ol><li>Settle all five medicines, thinking aloud.</li><li>Explain why metoprolol was flagged.</li><li>Say what the atorvastatin gap means.</li><li>Find who decided what.</li></ol></div>
+        <div><small>What would make me change it</small><ul><li>Anyone reads “supply gap” as “stopped”.</li><li>Anyone misses the change of units.</li><li>Easy matches get tapped without being read.</li><li>People want a choice that isn’t there.</li></ul></div>
+      </div>
+    </section>
+
+    <section class="refl"><p class="cs-n">08 · Reflection</p><p class="rv">Tidy data isn’t always safe data. Sometimes the most useful thing a screen can do is <em>keep two lines apart.</em></p></section>
+
+    <a class="cs-next" href="refill.html"><small>Next concept</small><b>Refill <span>→</span></b></a>
+    <footer class="cs-foot"><span>© Usha Tapal · Concept work</span><a href="mailto:usha.tapal@gmail.com">usha.tapal@gmail.com</a></footer>
+  </main>
+  <script src="../assets/js/medmatch.js"></script>
+  <script src="../assets/js/case.js"></script>
+</body>
+</html>
