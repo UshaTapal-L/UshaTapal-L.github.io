@@ -140,3 +140,10 @@
   .h18-about img { width: 64px; height: 64px; }
   .flow i { width: 18px; }
 }
+/* five cards in More work: one row on desktop, the first spans the width on smaller screens */
+.more:has(> :nth-child(5)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  .more:has(> :nth-child(5)) { grid-template-columns: 1fr 1fr; }
+  .more:has(> :nth-child(5)) > :first-child { grid-column: 1 / -1; }
+  .more:has(> :nth-child(5)) > :first-child .mc-art { aspect-ratio: 16 / 9; }
+}
