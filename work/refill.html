@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Refill Assistant · Usha Tapal</title>
+  <meta name="description" content="A concept case study: a prescription refill assistant in chat and voice, designed by Usha Tapal.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/case.css">
+  <link rel="stylesheet" href="../assets/css/v18.css">
+  <link rel="stylesheet" href="../assets/css/refill.css">
+</head>
+<body>
+  <header class="cs-top">
+    <a class="cs-brand" href="../v19.html" data-home>Usha Tapal</a>
+    <nav class="cs-nav"><a class="cs-pill" href="../v19.html" data-home>← Home</a></nav>
+  </header>
+
+  <main id="main" class="cs">
+    <section class="cs-hero">
+      <div class="cs-hero-txt">
+        <p class="cs-k"><span class="rf-tag">Concept</span> Conversational AI · Healthcare · 2026</p>
+        <h1>Refill, <em>without the runaround.</em></h1>
+        <p class="cs-l">A refill assistant for chat and voice that gets the right medicine, knows its limits, and hands over to a pharmacist when it should.</p>
+        <dl class="cs-facts"><div><dt>Role</dt><dd>Conversation, UX and prompt design</dd></div><div><dt>Type</dt><dd>Self-initiated concept</dd></div><div><dt>Surfaces</dt><dd>Chat in the app, voice by phone</dd></div><div><dt>Tested with</dt><dd><mark class="todo">3–5 people</mark></dd></div></dl>
+      </div>
+      <figure class="cs-art" style="--tone:var(--matcha)">
+        <div class="rf-phone" aria-label="Chat preview">
+          <p class="b ai">Hi, I can refill your prescriptions. What do you need?</p>
+          <p class="b me">My blood pressure pills</p>
+          <p class="b ai">I found two: <b>Amlodipine 5 mg</b> and <b>Losartan 50 mg</b>. Which one?</p>
+          <span class="chips"><i>Amlodipine</i><i>Losartan</i><i>Both</i></span>
+        </div>
+      </figure>
+    </section>
+
+    <p class="rf-note">This is a <b>concept</b>. The assistant (Tara), the pharmacy and every person in it are made up. No real patient data was used.</p>
+
+    <!-- 01 Problem -->
+    <section class="cs-b">
+      <div class="cs-head rv"><p class="cs-n">01 · The problem</p><h2>A simple task <em>with high stakes.</em></h2></div>
+      <div class="cs-cards" style="--c:3">
+        <article class="cs-card rv"><i>For people</i><b>Phone trees and jargon</b><p>“Contact your prescriber for authorization” is not something people know how to act on.</p></article>
+        <article class="cs-card rv"><i>For safety</i><b>The wrong pill is worse than no pill</b><p>Similar names, strengths and “the white one” make guessing dangerous.</p></article>
+        <article class="cs-card rv cs-card--rose"><i>For AI</i><b>It wants to be helpful</b><p>Left alone, a model will answer medical questions it should hand to a pharmacist.</p></article>
+      </div>
+      <p class="finding rv">Design goal: <b>finish a refill in under a minute, never guess, and know when to step back.</b></p>
+    </section>
+
+    <!-- 02 Conversation -->
+    <section class="cs-b">
+      <div class="cs-head rv"><p class="cs-n">02 · The conversation</p><h2>One flow, <em>two voices.</em></h2><p class="cs-sub">The same refill in chat and on a phone call. Voice gets shorter turns, fewer choices and a read-back before anything is sent.</p></div>
+      <div class="rf-tabs rv" role="tablist" aria-label="Surface">
+        <button role="tab" aria-selected="true" data-tab="chat">Chat</button>
+        <button role="tab" aria-selected="false" data-tab="voice">Voice</button>
+      </div>
+      <div class="rf-conv">
+        <div class="rf-panel" data-panel="chat">
+          <div class="rf-chat">
+            <p class="b me">Need to refill my blood pressure pills</p>
+            <p class="b ai">I can help. I found two on your list: <b>Amlodipine 5 mg</b> and <b>Losartan 50 mg</b>. Which one?</p>
+            <span class="chips"><i>Amlodipine</i><i>Losartan</i><i>Both</i></span>
+            <p class="b me">Losartan</p>
+            <p class="b ai">Losartan 50 mg, 30 tablets. You have <b>1 refill left</b>. Pick up or delivery?</p>
+            <span class="chips"><i>Pick up Thursday</i><i>Deliver to home</i></span>
+            <p class="b me">Deliver</p>
+            <div class="b ai card"><small>Please check</small><b>Losartan 50 mg · 30 tablets</b><span>Delivery to your home address ending ••42</span><span>Arrives Thursday</span><span class="btns"><i class="go">Confirm</i><i>Change</i></span></div>
+            <p class="b me">Confirm</p>
+            <p class="b ai">Done. You’ll get a text when it ships. This was your <b>last refill</b>. Want me to ask your doctor for a new prescription?</p>
+          </div>
+          <ul class="rf-why rv">
+            <li><b>Ask, don’t assume.</b> Two matches means a question, not a pick.</li>
+            <li><b>Show, then confirm.</b> One summary card before anything is ordered.</li>
+            <li><b>Look ahead.</b> “Last refill” comes with the next step, not a dead end.</li>
+          </ul>
+        </div>
+        <div class="rf-panel" data-panel="voice" hidden>
+          <div class="rf-voice">
+            <p class="v me"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>“I need to refill my blood pressure pills.”</p>
+            <p class="v ai">“Sure. I see two. Say <b>one</b> for Amlodipine, or <b>two</b> for Losartan.”</p>
+            <p class="v me"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>“Two.”</p>
+            <p class="v ai">“Losartan, fifty milligrams. You have one refill left. Should I deliver it to your home?”</p>
+            <p class="v me"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>“Yes.”</p>
+            <p class="v ai">“Let me read that back. Losartan, fifty milligrams, thirty tablets, delivered Thursday. Say <b>yes</b> to order, or <b>change</b>.”</p>
+            <p class="v me"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>“Yes.”</p>
+            <p class="v ai">“Ordered. That was your last refill, so I’ll ask your doctor for a new one. Anything else?”</p>
+          </div>
+          <ul class="rf-why rv">
+            <li><b>Numbered choices.</b> “Say one or two” beats repeating drug names.</li>
+            <li><b>Numbers in full.</b> “Fifty milligrams”, never “five-oh m-g”.</li>
+            <li><b>Read-back.</b> Nothing is ordered until the person hears it and says yes.</li>
+            <li><b>No addresses aloud.</b> “Your home” instead of the street, in case others can hear.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Misunderstanding and handover -->
+    <section class="cs-b">
+      <div class="cs-head rv"><p class="cs-n">03 · When it goes wrong</p><h2>Misunderstand well. <em>Hand over early.</em></h2></div>
+      <div class="rf-two">
+        <div class="rf-case rv">
+          <p class="rf-case-h"><span>A</span>The AI can’t tell</p>
+          <div class="rf-chat sm">
+            <p class="b me">The white one</p>
+            <p class="b ai">I can’t tell pills apart by colour, and I don’t want to guess. Which name is on the label?</p>
+            <span class="chips"><i>Amlodipine</i><i>Losartan</i><i>I’m not sure</i></span>
+            <p class="b me">I’m not sure</p>
+            <p class="b ai">No problem. A pharmacist can check with you. Want me to connect you?</p>
+          </div>
+          <p class="rf-rule">Rule: never infer a medicine from colour, shape or “the usual”. After two unclear answers, offer a person.</p>
+        </div>
+        <div class="rf-case rv">
+          <p class="rf-case-h"><span>B</span>It’s not a refill question</p>
+          <div class="rf-chat sm">
+            <p class="b me">I’ve felt dizzy since I started these</p>
+            <p class="b ai">Thanks for telling me. I can’t give medical advice, but a pharmacist can talk it through now.</p>
+            <div class="b ai card warn"><b>Talk to a pharmacist</b><span>Usual wait: about 3 minutes</span><span class="btns"><i class="go">Connect me</i><i>Not now</i></span></div>
+            <p class="rf-sos">If it feels severe, call your local emergency number.</p>
+          </div>
+          <div class="rf-hand"><small>What the pharmacist sees, so you don’t repeat yourself</small><span>Refill: Losartan 50 mg</span><span>Reported: dizziness since starting</span><span>Verified: yes · Channel: chat</span></div>
+        </div>
+      </div>
+      <div class="rf-triggers rv"><b>Hands over when:</b><span>symptoms or side effects</span><span>dose or interaction questions</span><span>controlled medicines</span><span>“talk to a person”</span><span>two unclear answers</span><span>signs of distress</span></div>
+    </section>
+
+    <!-- 04 System prompt -->
+    <section class="cs-b">
+      <div class="cs-head rv"><p class="cs-n">04 · The system prompt</p><h2>From friendly <em>to safe and friendly.</em></h2><p class="cs-sub">The first prompt made a cheerful assistant that answered everything. The second gives it a job, limits and a way out.</p></div>
+      <div class="rf-tabs rv" role="tablist" aria-label="Prompt version">
+        <button role="tab" aria-selected="false" data-tab="before">Before</button>
+        <button role="tab" aria-selected="true" data-tab="after">After</button>
+      </div>
+      <div class="rf-panel" data-panel="before" hidden>
+        <pre class="rf-prompt">You are a helpful pharmacy assistant.
+Help users refill their prescriptions.
+Be friendly and answer their questions.</pre>
+        <ul class="rf-why rv">
+          <li><b>“Answer their questions”</b> invites medical advice.</li>
+          <li><b>No limits</b> on what to do when unsure, so it guesses.</li>
+          <li><b>No way out</b> to a person, and nothing about privacy or voice.</li>
+        </ul>
+      </div>
+      <div class="rf-panel" data-panel="after">
+        <div class="rf-prompt-grid">
+<pre class="rf-prompt"><span class="h"># Role</span>
+You are Tara, a refill assistant for a pharmacy.
+You help people refill existing prescriptions.
+
+<span class="h"># Scope</span>
+Do: find the prescription, check refills left,
+choose pick-up or delivery, confirm, order.
+Don’t: give medical advice, dosing, or
+interaction guidance. Hand these over.
+
+<span class="h"># Never guess</span>
+If more than one medicine matches, ask.
+Never identify a medicine by colour, shape
+or "the usual". Ask for the name on the label.
+After two unclear answers, offer a pharmacist.
+
+<span class="h"># Confirm before ordering</span>
+Show (or in voice, read back) medicine,
+strength, quantity and delivery. Order only
+after a clear "yes" or Confirm.
+
+<span class="h"># Hand over to a pharmacist when</span>
+symptoms or side effects, dose questions,
+controlled medicines, distress, or the person
+asks for a human. Pass a short summary.
+If it may be an emergency, say to call the
+local emergency number.
+
+<span class="h"># Plain language</span>
+Short sentences. Everyday words. One question
+at a time. No jargon ("prescriber",
+"authorization", "adjudication").
+
+<span class="h"># Privacy</span>
+Verify identity before showing medicines.
+Never read full addresses or ID numbers
+aloud. Ask only for what the refill needs.
+
+<span class="h"># Voice</span>
+Offer at most two choices, numbered.
+Say numbers in full. Read back before ordering.</pre>
+          <ol class="rf-anno">
+            <li><b>A name and one job</b> keeps it from drifting into a general health chatbot.</li>
+            <li><b>Do and don’t</b> lists are easier for the model to follow than “be careful”.</li>
+            <li><b>Never guess</b> is the single most important safety line.</li>
+            <li><b>Confirm</b> turns a wrong order into a correction, not a delivery.</li>
+            <li><b>Hand-over triggers</b> are specific, so the model doesn’t decide what “serious” means.</li>
+            <li><b>Plain language</b> lists banned words, not just a tone.</li>
+            <li><b>Privacy</b> covers what is said aloud, not only what is stored.</li>
+            <li><b>Voice rules</b> live in the prompt, so both surfaces behave the same.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Plain language -->
+    <section class="cs-b">
+      <div class="cs-head rv"><p class="cs-n">05 · Plain language</p><h2>Say it <em>like a person.</em></h2></div>
+      <div class="rf-copy rv">
+        <div class="rf-row"><s>Your prescription has 0 refills remaining. Contact your prescriber for authorization.</s><span>This was your last refill. Want me to ask your doctor for a new one?</span></div>
+        <div class="rf-row"><s>Insurance adjudication failed. Error code 75.</s><span>Your insurance didn’t cover this one. I can check the price without insurance, or connect you to someone who can help.</span></div>
+        <div class="rf-row"><s>Please provide your date of birth and prescription number to proceed.</s><span>To keep your details private, what’s your date of birth?</span></div>
+        <div class="rf-row"><s>Request submitted successfully.</s><span>Done. You’ll get a text when it’s ready.</span></div>
+      </div>
+      <p class="cs-sub rv" style="margin-top:14px">One question per message. Short sentences. Every error says what happens next.</p>
+    </section>
+
+    <!-- 06 Privacy and safety -->
+    <section class="cs-b">
+      <div class="cs-head rv"><p class="cs-n">06 · Privacy and safety</p><h2>Choices <em>I made on purpose.</em></h2></div>
+      <div class="cs-cards" style="--c:3">
+        <article class="cs-card rv cs-card--matcha"><i>Identity</i><b>Verify before showing</b><p>No medicine names appear until the person is verified.</p></article>
+        <article class="cs-card rv"><i>Minimum data</i><b>Ask only what’s needed</b><p>Date of birth, not a list of questions. No new data is kept after the chat.</p></article>
+        <article class="cs-card rv"><i>Out loud</i><b>Careful in voice</b><p>Addresses and IDs are never read aloud. “Your home address ending 42” in chat only.</p></article>
+        <article class="cs-card rv"><i>Limits</i><b>No medical advice</b><p>Dose, side effects and interactions always go to a pharmacist.</p></article>
+        <article class="cs-card rv"><i>Confirmation</i><b>Nothing ordered silently</b><p>Every order needs a visible Confirm or a spoken “yes” after a read-back.</p></article>
+        <article class="cs-card rv cs-card--ink"><i>Way out</i><b>A person is one step away</b><p>“Talk to a pharmacist” is always available, with the context passed along.</p></article>
+      </div>
+    </section>
+
+    <!-- 07 Testing -->
+    <section class="cs-b">
+      <div class="cs-head rv"><p class="cs-n">07 · Testing with people</p><h2>What changed <em>after testing.</em></h2><p class="cs-sub">A short test with 3–5 people, using a clickable chat prototype and a voice role-play.</p></div>
+      <div class="rf-test rv">
+        <div><small>Tasks</small><ol><li>Refill one of two blood pressure medicines.</li><li>Refill when you don’t remember the name.</li><li>Mention a side effect mid-refill.</li><li>Do task 1 again by voice.</li></ol></div>
+        <div><small>What I watched for</small><ul><li>Time to finish a refill</li><li>Moments of hesitation or re-reading</li><li>Whether people trusted the summary</li><li>Whether the hand-over felt like help or a dead end</li></ul></div>
+      </div>
+      <div class="rf-changes">
+        <div class="rf-ch rv"><small>Finding</small><p><mark class="todo">Add what participants did or said (e.g. P2 hesitated at …).</mark></p><small>What I changed</small><p><mark class="todo">Add the change you made.</mark></p></div>
+        <div class="rf-ch rv"><small>Finding</small><p><mark class="todo">Add a second finding.</mark></p><small>What I changed</small><p><mark class="todo">Add the change.</mark></p></div>
+        <div class="rf-ch rv"><small>Finding</small><p><mark class="todo">Add a third finding.</mark></p><small>What I changed</small><p><mark class="todo">Add the change.</mark></p></div>
+      </div>
+    </section>
+
+    <section class="refl"><p class="cs-n">08 · Reflection</p><p class="rv">The hardest design work wasn’t the happy path. It was deciding, line by line, <em>when the assistant should stop.</em></p></section>
+
+    <footer class="cs-foot"><span>© Usha Tapal · Concept work</span><a href="mailto:usha.tapal@gmail.com">usha.tapal@gmail.com</a></footer>
+  </main>
+
+  <script>
+    // Tabs: chat/voice and before/after prompt. Each tab list controls the panels in its own section.
+    document.querySelectorAll('.rf-tabs').forEach(function (list) {
+      var sec = list.closest('section'), tabs = list.querySelectorAll('[data-tab]');
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          tabs.forEach(function (x) { x.setAttribute('aria-selected', x === t); });
+          sec.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== t.dataset.tab; });
+        });
+      });
+    });
+  </script>
+  <script src="../assets/js/case.js"></script>
+</body>
+</html>
